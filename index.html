@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Darshan Singh Damor – Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Darshan Singh Damor, an IT student and web developer from Ahmedabad. A full-screen cinematic hero with a looping background video, glass buttons and slides for his experience. Menu panels show about, experience, skills, education and contact details. Resembles a streaming-service landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#000;color:#fff;font-family:'Inter',sans-serif;overflow:hidden}
+.liquid-glass{background:rgba(255,255,255,.01);background-blend-mode:luminosity;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.1);position:relative;overflow:hidden;color:#fff;cursor:pointer}
+.liquid-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.15) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.15) 80%,rgba(255,255,255,.45) 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@keyframes blurFadeUp{from{opacity:0;filter:blur(20px);transform:translateY(40px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+.animate-blur-fade-up{opacity:0;animation:blurFadeUp 1s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.animate-blur-fade-up{animation-duration:.01s}}
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 70% 20%,#1d3a4d 0%,#050a0e 70%)}
+#bg video{width:100%;height:100%;object-fit:cover}
+#blur{position:fixed;inset:0;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);-webkit-mask-image:linear-gradient(to top,black 0%,transparent 45%);mask-image:linear-gradient(to top,black 0%,transparent 45%)}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#panel{transition:opacity .4s ease-out}
+#panel.closed{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="bg"><video autoplay muted loop playsinline src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260406_094145_4a271a6c-3869-4f1c-8aa7-aeb0cb227994.mp4"></video></div>
+<div id="blur"></div>
+
+<div class="relative z-10 flex flex-col h-full">
+  <nav class="relative z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 py-4 md:py-6">
+    <div class="animate-blur-fade-up text-xl md:text-2xl font-semibold tracking-tight" style="animation-delay:0ms">Darshan</div>
+    <div id="links" class="hidden lg:flex items-center gap-8"></div>
+    <div class="flex items-center gap-3">
+      <a href="tel:+919352635366" class="hidden sm:inline-flex items-center gap-2 rounded-full liquid-glass px-4 md:px-6 py-2 text-sm animate-blur-fade-up" style="animation-delay:350ms">Call <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <button data-open="about" aria-label="About me" class="hidden sm:flex w-10 h-10 rounded-full liquid-glass items-center justify-center animate-blur-fade-up" style="animation-delay:400ms"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+      <button id="burger" aria-label="Menu" class="lg:hidden w-10 h-10 rounded-full liquid-glass flex items-center justify-center animate-blur-fade-up" style="animation-delay:350ms">
+        <svg id="iMenu" class="transition-all duration-500 ease-out absolute" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="iX" class="transition-all duration-500 ease-out absolute rotate-180 opacity-0 scale-50" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mmenu" class="lg:hidden absolute top-[72px] left-0 right-0 z-40 bg-gray-900/95 backdrop-blur-lg border-t border-b border-gray-800 shadow-2xl px-4 py-3 transition-all duration-500 ease-out -translate-y-4 opacity-0 pointer-events-none"></div>
+
+  <main class="flex-1 flex flex-col justify-end px-4 sm:px-6 md:px-12 pb-8 md:pb-16 z-10">
+    <div class="flex flex-col md:flex-row items-end gap-8">
+      <div id="slide" class="flex-1"></div>
+      <div class="flex gap-3 md:w-auto w-full">
+        <button id="prev" class="rounded-full liquid-glass px-4 sm:px-6 py-2.5 sm:py-3 flex items-center gap-1 text-sm animate-blur-fade-up" style="animation-delay:800ms"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Previous</button>
+        <button id="next" class="rounded-full liquid-glass px-4 sm:px-6 py-2.5 sm:py-3 flex items-center gap-1 text-sm animate-blur-fade-up" style="animation-delay:900ms">Next<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="panel" class="closed fixed inset-0 z-[60] bg-black/60 backdrop-blur-xl flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div class="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-gray-900/80 border border-white/10 p-6 sm:p-10">
+    <button id="close" aria-label="Close" class="absolute top-4 right-4 w-10 h-10 rounded-full liquid-glass flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div id="pbody"></div>
+  </div>
+</div>
+
+<script>
+var ic={star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1z"/>',cap:'<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',play:'<path d="M6 3l14 9-14 9z"/>'};
+function svg(n,s,fill){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="'+(fill||'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ic[n]+'</svg>'}
+
+var slides=[
+ {m:['Web Developer & Designer','BSc IT, 2025–2028','Ahmedabad, India'],t:'Darshan Singh Damor',d:'An Information Technology student at LJ University who builds responsive websites and creates digital content, and is eager to gain real-world experience.'},
+ {m:['Personal projects','HTML, CSS, JavaScript','React.js, PHP, MySQL'],t:'Full-Stack Web Developer',d:'Built responsive websites and web applications, including a Gym Management System, using AI-assisted tools for coding and debugging.'},
+ {m:['GymEuroFit','Content & Instagram','Post planning'],t:'Social Media Content Manager',d:'Created and planned content and ran Instagram for Gymeurofit, growing audience engagement and building a strong online brand.'},
+ {m:['Websites','Mobile interfaces','Wireframes & layouts'],t:'UI/UX Design',d:'Designed user-friendly, visually appealing interfaces with wireframes, color combinations and responsive layouts that keep the experience consistent.'}
+];
+var i=0;
+function renderSlide(){
+ var s=slides[i],icons=['star','cap','pin'];
+ var meta=s.m.map(function(x,k){return '<span class="flex items-center gap-2">'+svg(icons[k],16,k==0?'#fff':'none')+'<span class="'+(k==0?'font-medium':'')+'">'+x+'</span></span>'}).join('');
+ document.getElementById('slide').innerHTML=
+ '<div class="flex flex-wrap gap-3 sm:gap-6 mb-6 md:mb-8 text-xs sm:text-sm animate-blur-fade-up" style="animation-delay:300ms">'+meta+'</div>'+
+ '<h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal mb-4 md:mb-6 animate-blur-fade-up" style="letter-spacing:-0.04em;animation-delay:400ms">'+s.t+'</h1>'+
+ '<p class="text-base sm:text-lg md:text-xl text-gray-400 mb-6 md:mb-12 max-w-2xl animate-blur-fade-up" style="animation-delay:500ms">'+s.d+'</p>'+
+ '<div class="flex flex-wrap gap-3 sm:gap-4"><a href="mailto:darshansingh7992@gmail.com" class="bg-white text-black rounded-full font-medium px-6 sm:px-8 py-2.5 sm:py-3 flex items-center gap-2 hover:bg-gray-200 transition-colors animate-blur-fade-up" style="animation-delay:600ms">'+svg('play',18,'#000')+'Hire Me</a>'+
+ '<button data-open="about" class="rounded-full font-medium liquid-glass px-6 sm:px-8 py-2.5 sm:py-3 animate-blur-fade-up" style="animation-delay:700ms">Learn More</button></div>';
+ bind();
+}
+document.getElementById('prev').onclick=function(){i=(i+slides.length-1)%slides.length;renderSlide()};
+document.getElementById('next').onclick=function(){i=(i+1)%slides.length;renderSlide()};
+
+var nav=[['about','About'],['experience','Experience'],['skills','Skills'],['education','Education'],['contact','Contact']];
+document.getElementById('links').innerHTML=nav.map(function(n,k){return '<a href="#'+n[0]+'" data-open="'+n[0]+'" class="text-sm hover:text-gray-300 transition-colors animate-blur-fade-up" style="animation-delay:'+(100+k*50)+'ms">'+n[1]+'</a>'}).join('');
+document.getElementById('mmenu').innerHTML=nav.map(function(n){return '<a href="#'+n[0]+'" data-open="'+n[0]+'" class="block py-3 px-3 rounded-lg hover:bg-gray-800/50 transition-colors">'+n[1]+'</a>'}).join('');
+
+function h(t){return '<h2 class="text-2xl sm:text-3xl font-normal mb-5" style="letter-spacing:-0.03em">'+t+'</h2>'}
+function chips(a){return '<div class="flex flex-wrap gap-2">'+a.map(function(x){return '<span class="rounded-full border border-white/15 px-4 py-1.5 text-sm">'+x+'</span>'}).join('')+'</div>'}
+var secs={
+ about:function(){return h('About me')+'<p class="text-gray-300 leading-relaxed mb-6">I’m a passionate Information Technology student at LJ University with skills in web development, social media marketing and video editing. I build responsive websites with HTML, CSS, PHP and JavaScript, I’m learning Python, and I create digital content. I’m eager to gain real-world experience, contribute to an organization and grow professionally.</p><h3 class="font-medium mb-2">Why hire me?</h3><p class="text-gray-400 leading-relaxed">I combine technical knowledge with creativity and a strong willingness to learn. I have practical experience building web applications, developing user-friendly interfaces and managing digital content. I’m adaptable, dedicated and comfortable using modern tools, including AI-assisted technologies, to improve my work. I bring fresh ideas, solve problems and deliver quality results.</p>'},
+ experience:function(){return h('Experience')+[['Full-Stack Web Developer · Personal projects','Designed and developed responsive websites and web applications, including a Gym Management System. Worked with HTML, CSS, JavaScript, React.js, PHP and MySQL, and used AI tools to support coding, debugging and development workflows.'],['Social Media Content Manager · Gymeurofit','Managed content creation, post planning and Instagram for Gymeurofit, promoting fitness services, increasing audience engagement and building a strong online brand presence.'],['UI/UX Design Experience','Designed user-friendly, visually appealing UI concepts for websites and mobile interfaces. Created wireframes, layouts, color combinations and responsive designs focused on user experience and visual consistency.']].map(function(e){return '<div class="mb-6 pl-4 border-l border-white/20"><h3 class="font-medium mb-1">'+e[0]+'</h3><p class="text-gray-400 leading-relaxed text-sm sm:text-base">'+e[1]+'</p></div>'}).join('')},
+ skills:function(){return h('Skills')+chips(['Web Development','UI UX Design','Social Media Marketing','Video Editing','Graphic Designing','Content Creation','Content Marketing','Canva & Creative Tools','Event Management','Communication Skills','Creative Thinking'])+'<h3 class="font-medium mt-8 mb-3">Languages</h3>'+chips(['English','Hindi','Gujarati'])},
+ education:function(){return h('Education')+'<p class="text-gray-400 mb-1">2025–2028</p><h3 class="font-medium">Bachelor of Science in Information Technology (BSc IT)</h3><p class="text-gray-300">LJ University · Expected graduation 2028</p><p class="text-gray-400 mt-3">Graduated in Web Designing.</p>'},
+ contact:function(){return h('Contact')+[['Phone','9352635366','tel:+919352635366'],['Email','darshansingh7992@gmail.com','mailto:darshansingh7992@gmail.com'],['Location','Ahmedabad, Gujarat, India','']].map(function(c){return '<div class="mb-4"><p class="text-gray-400 text-sm">'+c[0]+'</p>'+(c[2]?'<a class="text-lg underline underline-offset-4 break-all" href="'+c[2]+'">'+c[1]+'</a>':'<p class="text-lg">'+c[1]+'</p>')+'</div>'}).join('')}
+};
+var panel=document.getElementById('panel');
+function openP(k){document.getElementById('pbody').innerHTML=secs[k]();panel.classList.remove('closed');setMenu(false);try{history.replaceState(null,'','#'+k)}catch(e){}}
+function closeP(){panel.classList.add('closed');try{history.replaceState(null,'',location.pathname)}catch(e){}}
+document.getElementById('close').onclick=closeP;
+panel.onclick=function(e){if(e.target===panel)closeP()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeP()});
+function bind(){document.querySelectorAll('[data-open]').forEach(function(el){el.onclick=function(e){e.preventDefault();openP(el.getAttribute('data-open'))}})}
+
+var mo=false,mm=document.getElementById('mmenu'),iM=document.getElementById('iMenu'),iX=document.getElementById('iX');
+function setMenu(v){mo=v;mm.classList.toggle('translate-y-0',v);mm.classList.toggle('opacity-100',v);mm.classList.toggle('-translate-y-4',!v);mm.classList.toggle('opacity-0',!v);mm.classList.toggle('pointer-events-none',!v);
+ iM.classList.toggle('rotate-180',v);iM.classList.toggle('opacity-0',v);iM.classList.toggle('scale-50',v);
+ iX.classList.toggle('rotate-180',!v);iX.classList.toggle('opacity-0',!v);iX.classList.toggle('scale-50',!v)}
+document.getElementById('burger').onclick=function(){setMenu(!mo)};
+
+renderSlide();bind();
+var hs=location.hash.slice(1);if(secs[hs])openP(hs);
+</script>
+</body>
+</html>
